@@ -3552,10 +3552,10 @@ export const PR_BRIDGE_API = [
     "module": "database",
     "context": "server",
     "signature": "pr_lib.database.auto(query, parameters, cb)",
-    "detail": "Executa instruções DDL ou DML (como INSERT, UPDATE, DELETE) que alteram dados, retornando a quantidade de linhas afetadas ou informações da transação.",
+    "detail": "No oxmysql, encaminha SELECT, SHOW, DESCRIBE e EXPLAIN para query; demais comandos para execute. O retorno depende do comando e do adapter.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, auto, server",
-    "example": "local result = pr_lib.database.auto('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "local result = pr_lib.database.auto('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
@@ -3579,10 +3579,10 @@ export const PR_BRIDGE_API = [
     "module": "database",
     "context": "server",
     "signature": "pr_lib.database.backup.run(options)",
-    "detail": "Exporta tabelas e dados em formato de arquivo .sql gravado no disco do servidor de forma otimizada e nativa através de consultas. O parâmetro options permite configurar as tabelas a serem salvas, o local e se deve exportar estrutura (schema), dados (inserts) ou ambos.",
+    "detail": "No oxmysql, encaminha SELECT, SHOW, DESCRIBE e EXPLAIN para query; demais comandos para execute. O retorno depende do comando e do adapter.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, backup, run, server",
-    "example": "local result = pr_lib.database.backup.run({})\nprint('Retorno da operação:', result)"
+    "example": "local result = pr_lib.database.backup.run('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
@@ -3597,37 +3597,37 @@ export const PR_BRIDGE_API = [
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.execute(query, parameters, cb)",
-    "detail": "Executa instruções DDL ou DML (como INSERT, UPDATE, DELETE) que alteram dados, retornando a quantidade de linhas afetadas ou informações da transação.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, execute, client",
-    "example": "local result = pr_lib.database.execute('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
     "context": "server",
     "signature": "pr_lib.database.execute(query, parameters, cb)",
-    "detail": "Executa instruções DDL ou DML (como INSERT, UPDATE, DELETE) que alteram dados, retornando a quantidade de linhas afetadas ou informações da transação.",
+    "detail": "Executa SQL e preserva o retorno bruto do adapter; use update para contagem normalizada de linhas afetadas.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, execute, server",
-    "example": "local result = pr_lib.database.execute('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal result = pr_lib.database.execute('UPDATE demo_settings SET enabled = ? WHERE id = ?', { 1, 1 })\nprint(result)"
   },
   {
     "module": "database",
     "context": "server",
     "signature": "pr_lib.database.Execute(query, parameters, cb)",
-    "detail": "Executa instruções DDL ou DML (como INSERT, UPDATE, DELETE) que alteram dados, retornando a quantidade de linhas afetadas ou informações da transação.",
+    "detail": "Executa SQL e preserva o retorno bruto do adapter; use update para contagem normalizada de linhas afetadas.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, execute, server",
-    "example": "local result = pr_lib.database.Execute('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal result = pr_lib.database.Execute('UPDATE demo_settings SET enabled = ? WHERE id = ?', { 1, 1 })\nprint(result)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.fetch(query, parameters, cb)",
-    "detail": "Aliases compatíveis de leitura e gravação legadas para scripts antigos que dependiam de mysql-async ou ghmattimysql.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, fetch, client",
-    "example": "local result = pr_lib.database.fetch('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
@@ -3636,16 +3636,16 @@ export const PR_BRIDGE_API = [
     "detail": "Aliases compatíveis de leitura e gravação legadas para scripts antigos que dependiam de mysql-async ou ghmattimysql.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, fetch, server",
-    "example": "local result = pr_lib.database.fetch('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "local result = pr_lib.database.fetch('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.fetchAll(query, parameters, cb)",
-    "detail": "Aliases compatíveis de leitura e gravação legadas para scripts antigos que dependiam de mysql-async ou ghmattimysql.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, fetch, all, client",
-    "example": "local result = pr_lib.database.fetchAll('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
@@ -3654,16 +3654,16 @@ export const PR_BRIDGE_API = [
     "detail": "Aliases compatíveis de leitura e gravação legadas para scripts antigos que dependiam de mysql-async ou ghmattimysql.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, fetch, all, server",
-    "example": "local result = pr_lib.database.fetchAll('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "local result = pr_lib.database.fetchAll('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.GetResourceName()",
-    "detail": "Retorna o recurso SQL de banco de dados ativo (ex: \"oxmysql\").",
+    "detail": "No cliente, retorna nil: não há driver SQL ativo neste contexto.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, get, resource, name, client",
-    "example": "local result = pr_lib.database.GetResourceName()\nprint('Resultado:', result)"
+    "example": "print(pr_lib.database.GetResourceName())"
   },
   {
     "module": "database",
@@ -3678,10 +3678,10 @@ export const PR_BRIDGE_API = [
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.insert(query, parameters, cb)",
-    "detail": "Insere registros no banco de dados e retorna a ID numérica autoincremento (insertId) do registro inserido.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, insert, client",
-    "example": "local result = pr_lib.database.insert('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
@@ -3690,7 +3690,7 @@ export const PR_BRIDGE_API = [
     "detail": "Insere registros no banco de dados e retorna a ID numérica autoincremento (insertId) do registro inserido.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, insert, server",
-    "example": "local result = pr_lib.database.insert('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal insertId = pr_lib.database.insert('INSERT INTO demo_settings (enabled) VALUES (?)', { 1 })\nprint(insertId)"
   },
   {
     "module": "database",
@@ -3699,25 +3699,25 @@ export const PR_BRIDGE_API = [
     "detail": "Insere registros no banco de dados e retorna a ID numérica autoincremento (insertId) do registro inserido.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, insert, server",
-    "example": "local result = pr_lib.database.Insert('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal insertId = pr_lib.database.Insert('INSERT INTO demo_settings (enabled) VALUES (?)', { 1 })\nprint(insertId)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.isReady()",
-    "detail": "Retorna se a conexão inicial e o pool de conexões com o MySQL estão prontos para receber queries.",
+    "detail": "No cliente, retorna sempre false: o acesso SQL é exclusivo do servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, is, ready, client",
-    "example": "local result = pr_lib.database.isReady()\nprint('Resultado:', result)"
+    "example": "print(pr_lib.database.isReady())"
   },
   {
     "module": "database",
     "context": "server",
     "signature": "pr_lib.database.isReady()",
-    "detail": "Retorna se a conexão inicial e o pool de conexões com o MySQL estão prontos para receber queries.",
+    "detail": "No oxmysql, verifica o estado do recurso, não a saúde da conexão ou do pool SQL.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, is, ready, server",
-    "example": "local result = pr_lib.database.isReady()\nprint('Resultado:', result)"
+    "example": "print(pr_lib.database.isReady())"
   },
   {
     "module": "database",
@@ -3726,7 +3726,7 @@ export const PR_BRIDGE_API = [
     "detail": "Executa consultas preparadas e aceita um conjunto de parâmetros ou uma lista de conjuntos. No mysql-async e ghmattimysql, o pr_bridge preserva esse contrato por emulação segura sobre as APIs nativas.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, prepare, server",
-    "example": "local result = pr_lib.database.Prepare()\nprint('Retorno da operação:', result)"
+    "example": "local result = pr_lib.database.Prepare('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
@@ -3735,16 +3735,16 @@ export const PR_BRIDGE_API = [
     "detail": "Executa consultas preparadas e aceita um conjunto de parâmetros ou uma lista de conjuntos. No mysql-async e ghmattimysql, o pr_bridge preserva esse contrato por emulação segura sobre as APIs nativas.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, prepare, server",
-    "example": "local result = pr_lib.database.prepare('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "local result = pr_lib.database.prepare('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.query(query, parameters, cb)",
-    "detail": "Executa uma query no banco de dados e retorna uma lista completa de tabelas de registros (linhas) correspondentes.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, query, client",
-    "example": "local result = pr_lib.database.query('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
@@ -3753,7 +3753,7 @@ export const PR_BRIDGE_API = [
     "detail": "Executa uma query no banco de dados e retorna uma lista completa de tabelas de registros (linhas) correspondentes.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, query, server",
-    "example": "local result = pr_lib.database.query('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "local result = pr_lib.database.query('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
@@ -3762,7 +3762,7 @@ export const PR_BRIDGE_API = [
     "detail": "Executa escrita crua individual ou em lote e preserva o formato com affectedRows usado por consumidores compatíveis com oxmysql.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, raw, execute, server",
-    "example": "local result = pr_lib.database.RawExecute()\nprint('Retorno da operação:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal result = pr_lib.database.RawExecute('UPDATE demo_settings SET enabled = ? WHERE id = ?', { 1, 1 })\nprint(result)"
   },
   {
     "module": "database",
@@ -3771,16 +3771,16 @@ export const PR_BRIDGE_API = [
     "detail": "Executa escrita crua individual ou em lote e preserva o formato com affectedRows usado por consumidores compatíveis com oxmysql.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, raw, execute, server",
-    "example": "local result = pr_lib.database.rawExecute('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal result = pr_lib.database.rawExecute('UPDATE demo_settings SET enabled = ? WHERE id = ?', { 1, 1 })\nprint(result)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.read(query, parameters, cb)",
-    "detail": "Aliases compatíveis de leitura e gravação legadas para scripts antigos que dependiam de mysql-async ou ghmattimysql.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, read, client",
-    "example": "local result = pr_lib.database.read('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
@@ -3789,43 +3789,43 @@ export const PR_BRIDGE_API = [
     "detail": "Aliases compatíveis de leitura e gravação legadas para scripts antigos que dependiam de mysql-async ou ghmattimysql.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, read, server",
-    "example": "local result = pr_lib.database.read('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "local result = pr_lib.database.read('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
     "context": "server",
     "signature": "pr_lib.database.ready(cb)",
-    "detail": "Executa o callback assim que o adaptador selecionado estiver pronto; sem callback, retorna o estado atual.",
+    "detail": "Sem callback, consulta o estado do adapter. No oxmysql, aguarda o recurso iniciar e chama o callback sem argumentos.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, ready, server",
-    "example": "local result = pr_lib.database.ready(function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "pr_lib.database.ready(function()\n    print('Database adapter ready')\nend)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.run(query, parameters, cb)",
-    "detail": "Executa instruções DDL ou DML (como INSERT, UPDATE, DELETE) que alteram dados, retornando a quantidade de linhas afetadas ou informações da transação.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, run, client",
-    "example": "local result = pr_lib.database.run('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
     "context": "server",
     "signature": "pr_lib.database.run(query, parameters, cb)",
-    "detail": "Executa instruções DDL ou DML (como INSERT, UPDATE, DELETE) que alteram dados, retornando a quantidade de linhas afetadas ou informações da transação.",
+    "detail": "No oxmysql, encaminha SELECT, SHOW, DESCRIBE e EXPLAIN para query; demais comandos para execute. O retorno depende do comando e do adapter.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, run, server",
-    "example": "local result = pr_lib.database.run('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "local result = pr_lib.database.run('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.scalar(query, parameters, cb)",
-    "detail": "Executa a query e extrai a primeira coluna do primeiro registro retornado (útil para buscar contagens COUNT(*) ou valores de colunas únicas).",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, scalar, client",
-    "example": "local result = pr_lib.database.scalar('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
@@ -3834,7 +3834,7 @@ export const PR_BRIDGE_API = [
     "detail": "Executa a query e extrai a primeira coluna do primeiro registro retornado (útil para buscar contagens COUNT(*) ou valores de colunas únicas).",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, scalar, server",
-    "example": "local result = pr_lib.database.scalar('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "local result = pr_lib.database.scalar('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
@@ -3843,7 +3843,7 @@ export const PR_BRIDGE_API = [
     "detail": "Executa a query e extrai a primeira coluna do primeiro registro retornado (útil para buscar contagens COUNT(*) ou valores de colunas únicas).",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, scalar, server",
-    "example": "local result = pr_lib.database.Scalar('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "local result = pr_lib.database.Scalar('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
@@ -3858,10 +3858,10 @@ export const PR_BRIDGE_API = [
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.single(query, parameters, cb)",
-    "detail": "Executa a query e retorna uma tabela simples contendo as chaves da primeira linha encontrada (útil para buscar um único usuário).",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, single, client",
-    "example": "local result = pr_lib.database.single('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
@@ -3870,16 +3870,16 @@ export const PR_BRIDGE_API = [
     "detail": "Executa a query e retorna uma tabela simples contendo as chaves da primeira linha encontrada (útil para buscar um único usuário).",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, single, server",
-    "example": "local result = pr_lib.database.single('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "local result = pr_lib.database.single('SELECT 1 AS value', {})\nprint(result)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.transaction(queries, parameters, cb)",
-    "detail": "Executa um lote de queries SQL como uma transação atômica. Se qualquer uma falhar, executa um Rollback geral no banco de dados.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, transaction, client",
-    "example": "local result = pr_lib.database.transaction({}, {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
@@ -3888,7 +3888,7 @@ export const PR_BRIDGE_API = [
     "detail": "Executa um lote de queries SQL como uma transação atômica. Se qualquer uma falhar, executa um Rollback geral no banco de dados.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, transaction, server",
-    "example": "local result = pr_lib.database.transaction({}, {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal ok = pr_lib.database.transaction({\n    'UPDATE demo_settings SET enabled = 1 WHERE id = 1',\n    'UPDATE demo_settings SET enabled = 0 WHERE id = 2'\n})\nprint(ok)"
   },
   {
     "module": "database",
@@ -3897,16 +3897,16 @@ export const PR_BRIDGE_API = [
     "detail": "Executa um lote de queries SQL como uma transação atômica. Se qualquer uma falhar, executa um Rollback geral no banco de dados.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, transaction, server",
-    "example": "local result = pr_lib.database.Transaction({}, {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal ok = pr_lib.database.Transaction({\n    'UPDATE demo_settings SET enabled = 1 WHERE id = 1',\n    'UPDATE demo_settings SET enabled = 0 WHERE id = 2'\n})\nprint(ok)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.update(query, parameters, cb)",
-    "detail": "Executa comandos SQL de alteração de dados, retornando a contagem de linhas afetadas.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, update, client",
-    "example": "local result = pr_lib.database.update('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
@@ -3915,7 +3915,7 @@ export const PR_BRIDGE_API = [
     "detail": "Executa comandos SQL de alteração de dados, retornando a contagem de linhas afetadas.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, update, server",
-    "example": "local result = pr_lib.database.update('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal affectedRows = pr_lib.database.update('UPDATE demo_settings SET enabled = ? WHERE id = ?', { 1, 1 })\nprint(affectedRows)"
   },
   {
     "module": "database",
@@ -3924,16 +3924,16 @@ export const PR_BRIDGE_API = [
     "detail": "Executa comandos SQL de alteração de dados, retornando a contagem de linhas afetadas.",
     "directory": "pr_bridge/bridge/database/*/server.lua",
     "tags": "database, update, server",
-    "example": "local result = pr_lib.database.Update('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Requires an existing demo_settings table\nlocal affectedRows = pr_lib.database.Update('UPDATE demo_settings SET enabled = ? WHERE id = ?', { 1, 1 })\nprint(affectedRows)"
   },
   {
     "module": "database",
     "context": "client",
     "signature": "pr_lib.database.write(query, parameters, cb)",
-    "detail": "Aliases compatíveis de leitura e gravação legadas para scripts antigos que dependiam de mysql-async ou ghmattimysql.",
+    "detail": "Stub de compatibilidade no cliente: não executa SQL, retorna nil e chama o callback com nil quando fornecido. Execute consultas no servidor.",
     "directory": "pr_bridge/bridge/database/*/client.lua",
     "tags": "database, write, client",
-    "example": "local result = pr_lib.database.write('SELECT 1', {}, function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "-- Client: SQL is unavailable. Use a validated server-side handler."
   },
   {
     "module": "database",
