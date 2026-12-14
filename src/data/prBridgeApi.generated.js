@@ -1,4 +1,4 @@
-// PR Bridge 1.4.8 — referência da API publicada no portfólio.
+// PR Bridge — catálogo histórico 1.4.8 com revisão parcial de métodos 1.4.16.
 // Fontes: código da revisão 59fbcb6 e documentação histórica; métodos opcionais dependem do adapter ativo.
 // Assinaturas históricas sem correspondência encontrada em source foram excluídas do catálogo ativo.
 export const PR_BRIDGE_API = [
@@ -11998,6 +11998,87 @@ export const PR_BRIDGE_API = [
     "directory": "bridge/collections/selector.lua",
     "tags": "collections.selector, shared, collections, estrutura de dados, selector, removeset",
     "example": "local collection = pr_lib.collections.selector:new({ { 1, 'common' }, { 3, 'rare' } })\nlocal result = collection:removeSet('default')\nprint('removeSet:', result)"
+  },
+  {
+    "module": "framework",
+    "context": "server",
+    "signature": "pr_lib.framework.addPlayerStatus(source, status, amount)",
+    "detail": "Alias de AddPlayerStatus; altera o status do jogador pelo incremento informado.",
+    "directory": "pr_bridge/bridge/frameworks/forge/server_factory.lua",
+    "tags": "framework, forge, server, compatibility",
+    "example": "pr_lib.framework.addPlayerStatus(source, 'hunger', 5)"
+  },
+  {
+    "module": "framework",
+    "context": "server",
+    "signature": "pr_lib.framework.getPlayerStatus(source, status)",
+    "detail": "Alias de GetPlayerStatus; consulta o valor do status informado.",
+    "directory": "pr_bridge/bridge/frameworks/forge/server_factory.lua",
+    "tags": "framework, forge, server, compatibility",
+    "example": "local hunger = pr_lib.framework.getPlayerStatus(source, 'hunger')"
+  },
+  {
+    "module": "framework",
+    "context": "server",
+    "signature": "pr_lib.framework.setPlayerStatus(source, status, value)",
+    "detail": "Alias de SetPlayerStatus; define o valor do status informado.",
+    "directory": "pr_bridge/bridge/frameworks/forge/server_factory.lua",
+    "tags": "framework, forge, server, compatibility",
+    "example": "pr_lib.framework.setPlayerStatus(source, 'hunger', 80)"
+  },
+  {
+    "module": "framework",
+    "context": "server",
+    "signature": "pr_lib.framework.HasPermission(source, permissions)",
+    "detail": "Consulta a permissão do jogador por meio do core ativo; o formato de permissions depende do provider.",
+    "directory": "pr_bridge/bridge/frameworks/forge/server_factory.lua",
+    "tags": "framework, forge, server, compatibility",
+    "example": "local allowed = pr_lib.framework.HasPermission(source, 'admin')"
+  },
+  {
+    "module": "framework",
+    "context": "client",
+    "signature": "pr_lib.framework.getPlayerFromId()",
+    "detail": "Alias de GetPlayer no facade Forge cliente; consulta o jogador local, sem receber ID remoto.",
+    "directory": "pr_bridge/bridge/frameworks/forge/consumer_schema.lua",
+    "tags": "framework, forge, client, compatibility",
+    "example": "local player = pr_lib.framework.getPlayerFromId()"
+  },
+  {
+    "module": "framework",
+    "context": "client",
+    "signature": "pr_lib.framework.GetPlayerFromId()",
+    "detail": "Alias de GetPlayer no facade Forge cliente; consulta o jogador local, sem receber ID remoto.",
+    "directory": "pr_bridge/bridge/frameworks/forge/consumer_schema.lua",
+    "tags": "framework, forge, client, compatibility",
+    "example": "local player = pr_lib.framework.GetPlayerFromId()"
+  },
+  {
+    "module": "framework",
+    "context": "client",
+    "signature": "pr_lib.framework.getPlayerJob(dataType?)",
+    "detail": "Consulta o emprego local ou um campo específico da tabela de emprego.",
+    "directory": "pr_bridge/bridge/frameworks/forge/normalization_factory.lua",
+    "tags": "framework, forge, client, compatibility",
+    "example": "local jobName = pr_lib.framework.getPlayerJob('name')"
+  },
+  {
+    "module": "settings",
+    "context": "client/server",
+    "signature": "exports.pr_bridge:GetCachedState(domain)",
+    "detail": "Retorna uma cópia do registro de configuração em cache (epoch, revision e data), ou nil quando ausente. Domínios: locale e interface.",
+    "directory": "pr_bridge/bridge/settings.lua",
+    "tags": "settings, cache, export, revision",
+    "example": "local record = exports.pr_bridge:GetCachedState('interface')\nif record then print(record.revision) end"
+  },
+  {
+    "module": "interface",
+    "context": "server",
+    "signature": "exports.pr_bridge:CanOpenForgeBossPanel(source)",
+    "detail": "Retorna true apenas para chamadas do recurso forge-boss com source numérico positivo e permissão administrativa ACE.",
+    "directory": "pr_bridge/interface/server/config.lua",
+    "tags": "interface, admin, ace, forge, export",
+    "example": "-- Executar dentro de forge-boss, no servidor\nlocal allowed = exports.pr_bridge:CanOpenForgeBossPanel(source)"
   }
 ];
 export const PR_BRIDGE_MODULES = [
@@ -12091,6 +12172,6 @@ export const PR_BRIDGE_MODULES = [
   "wrapJsonMutations",
   "zones"
 ];
-export const PR_BRIDGE_API_COUNT = 1333;
+export const PR_BRIDGE_API_COUNT = 1342;
 export const PR_BRIDGE_SOURCE_VERSION = "1.4.8";
 export const PR_BRIDGE_SOURCE_REVISION = "59fbcb60eddeb15aac35b62061c5ef5c330623ae";
