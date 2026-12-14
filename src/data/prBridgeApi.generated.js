@@ -15,10 +15,10 @@ export const PR_BRIDGE_API = [
     "module": "core",
     "context": "shared",
     "signature": "pr_lib.deleteJson(path)",
-    "detail": "Remove fisicamente o arquivo JSON correspondente ao caminho especificado.",
+    "detail": "Sobrescreve o arquivo JSON com null; não remove o arquivo físico. Retorna true e metadados ou false e o motivo da falha.",
     "directory": "pr_bridge/bridge/core.lua; pr_bridge/init.lua",
     "tags": "core, delete, json, shared",
-    "example": "local result = pr_lib.deleteJson('@my_resource/data/config.json')\nprint('Retorno da operação:', result)"
+    "example": "local ok, info = pr_lib.deleteJson('@my_resource/data/config.json')\nprint(ok, info) -- writes JSON null; does not remove the file"
   },
   {
     "module": "core",
@@ -36,7 +36,7 @@ export const PR_BRIDGE_API = [
     "detail": "Carrega e executa dinamicamente um chunk de código Lua a partir de um arquivo virtual ou real (path). Opcionalmente, permite passar um ambiente global customizado (env) para isolamento do escopo. Se optional for verdadeiro, o interpretador silencia erros de ausência do arquivo.",
     "directory": "pr_bridge/bridge/core.lua; pr_bridge/init.lua",
     "tags": "core, load, shared",
-    "example": "local result = pr_lib.load('example', 'example', false)\nprint('Resultado:', result)"
+    "example": "local value = pr_lib.load('@my_resource/config.lua', nil, true)\nprint(value)"
   },
   {
     "module": "core",
@@ -45,7 +45,7 @@ export const PR_BRIDGE_API = [
     "detail": "Carrega um arquivo específico (fileName) de um determinado recurso ativo do servidor (resource) no ambiente customizado (env). Silencia falhas de carregamento se optional for true.",
     "directory": "pr_bridge/bridge/core.lua; pr_bridge/init.lua",
     "tags": "core, load, file, shared",
-    "example": "local result = pr_lib.loadFile('example', 'example', 'example', false)\nprint('Resultado:', result)"
+    "example": "local chunk = pr_lib.loadFile('my_resource', 'config.lua', nil, true)\nif chunk then print(chunk()) end"
   },
   {
     "module": "core",
@@ -63,7 +63,7 @@ export const PR_BRIDGE_API = [
     "detail": "Importa dinamicamente submódulos e bibliotecas da estrutura interna da pr_bridge.",
     "directory": "pr_bridge/bridge/core.lua; pr_bridge/init.lua",
     "tags": "core, load, module, shared",
-    "example": "local result = pr_lib.loadModule('example', 'example', false)\nprint('Resultado:', result)"
+    "example": "local value = pr_lib.loadModule('@my_resource/config.lua', nil, true)\nprint(value)"
   },
   {
     "module": "core",
