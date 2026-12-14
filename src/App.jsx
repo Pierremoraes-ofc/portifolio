@@ -340,21 +340,19 @@ function App() {
         </div>
 
         <a
-          className="sidebar-bmc-button"
-          href="https://buymeacoffee.com/PierreMoraes"
+          className="sidebar-kofi-button"
+          href="https://ko-fi.com/I7M62CE695"
           target="_blank"
-          rel="noreferrer"
-          aria-label="Buy me a coffee"
+          rel="noopener noreferrer"
+          aria-label="Support me on Ko-fi"
+          style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%', minHeight: 36 }}
         >
-          <span className="sidebar-bmc-cup" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M6.5 7.5h9v6.1a4.5 4.5 0 0 1-4.5 4.5A4.5 4.5 0 0 1 6.5 13.6Z"/>
-              <path d="M15.5 9h1.7a2.5 2.5 0 0 1 0 5h-1.7"/>
-              <path d="M7 4.5c2.5-1 5.5-1 8 0"/>
-              <path d="M7.5 3c2.2-.8 4.8-.8 7 0"/>
-            </svg>
-          </span>
-          <strong>Buy me a coffee</strong>
+          <img
+            src="https://storage.ko-fi.com/cdn/kofi3.png?v=6"
+            height={36}
+            style={{ border: 0, height: 36, width: 'auto', maxWidth: '100%', objectFit: 'contain' }}
+            alt="Buy Me a Coffee at ko-fi.com"
+          />
         </a>
       </div>
     </aside>
