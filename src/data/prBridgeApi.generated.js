@@ -122,29 +122,20 @@ export const PR_BRIDGE_API = [
   {
     "module": "locale",
     "context": "shared",
-    "signature": "lang:clear()",
-    "detail": "clear() Remove todas as entradas de tradução carregadas.",
-    "directory": "pr_bridge/bridge/locale.lua",
-    "tags": "locale, lang, clear, shared",
-    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal result = lang:clear()\nprint('Retorno da operação:', result)"
-  },
-  {
-    "module": "locale",
-    "context": "shared",
     "signature": "lang:delete(phraseTarget, prefix)",
-    "detail": "delete(phraseTarget, prefix) Apaga uma entrada específica de tradução.",
+    "detail": "Remove uma chave literal quando phraseTarget é string; para uma tabela, percorre as chaves aninhadas usando prefixos separados por ponto. Não retorna valor.",
     "directory": "pr_bridge/bridge/locale.lua",
     "tags": "locale, lang, delete, shared",
-    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal result = lang:delete('hello', 'example:')\nprint('Resultado:', result)"
+    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlang:delete('menu.hello')"
   },
   {
     "module": "locale",
     "context": "shared",
     "signature": "lang:extend(phrases, prefix)",
-    "detail": "extend(phrases, prefix) Adiciona um conjunto de frases a um catálogo de tradução ativo sob um prefixo identificador de namespace.",
+    "detail": "Adiciona frases e achata tabelas aninhadas em chaves separadas por ponto. Não retorna valor.",
     "directory": "pr_bridge/bridge/locale.lua",
     "tags": "locale, lang, extend, shared",
-    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal result = lang:extend({ hello = 'Olá' }, 'example:')\nprint('Resultado:', result)"
+    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlang:extend({ hello = 'Olá, %{name}!' }, 'menu')\nprint(lang:t('menu.hello', { name = 'Pierre' }))"
   },
   {
     "module": "locale",
@@ -159,28 +150,28 @@ export const PR_BRIDGE_API = [
     "module": "locale",
     "context": "shared",
     "signature": "lang:locale(newLocale)",
-    "detail": "locale(newLocale) Altera dinamicamente o código de localidade atual do objeto de tradução (ex: para \"pt\", \"en\", \"es\").",
+    "detail": "Consulta ou altera o identificador normalizado da localidade. Retorna o identificador atual; não recarrega arquivos nem substitui frases automaticamente.",
     "directory": "pr_bridge/bridge/locale.lua",
     "tags": "locale, lang, shared",
-    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal result = lang:locale('pt-br')\nprint('Retorno da operação:', result)"
+    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nprint(lang:locale())\nprint(lang:locale('pt-BR'))"
   },
   {
     "module": "locale",
     "context": "shared",
     "signature": "lang:replace(phrases)",
-    "detail": "replace(phrases) Substitui todas as frases de localização atuais por um novo dicionário.",
+    "detail": "Substitui integralmente as frases da instância por um novo dicionário. Não retorna valor.",
     "directory": "pr_bridge/bridge/locale.lua",
     "tags": "locale, lang, replace, shared",
-    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal result = lang:replace({ hello = 'Olá' })\nprint('Resultado:', result)"
+    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlang:replace({ hello = 'Olá' })\nprint(lang:t('hello'))"
   },
   {
     "module": "locale",
     "context": "shared",
     "signature": "lang:t(key, substitutions)",
-    "detail": "t(key, substitutions) Recupera a tradução associada à key. Permite a interpolação dinâmica substituindo variáveis no texto (ex: %{nome}).",
+    "detail": "Retorna a frase com interpolação de tokens %{nome}; se ausente, retorna a chave quando não há fallback. Também aceita argumentos de string.format.",
     "directory": "pr_bridge/bridge/locale.lua",
     "tags": "locale, lang, shared",
-    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal result = lang:t('example', {})\nprint('Resultado:', result)"
+    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlang:extend({ hello = 'Olá, %{name}!' })\nprint(lang:t('hello', { name = 'Pierre' }))"
   },
   {
     "module": "locale",
@@ -10833,10 +10824,10 @@ export const PR_BRIDGE_API = [
     "module": "locale.lua",
     "context": "client/server",
     "signature": "lang:getAll()",
-    "detail": "Retorna tabela das frases da instância locale; permite encaminhar as traduções para a NUI do consumidor.",
+    "detail": "Retorna uma nova tabela com as frases da instância, adequada para encaminhamento à NUI.",
     "directory": "bridge/locale.lua",
     "tags": "locale.lua, client/server, locale: snapshot das traduções, get, all",
-    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal result = lang:getAll()\nprint('Resultado:', result)"
+    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal phrases = lang:getAll()\nprint(json.encode(phrases))"
   },
   {
     "module": "frameworkRouting",
@@ -12172,6 +12163,6 @@ export const PR_BRIDGE_MODULES = [
   "wrapJsonMutations",
   "zones"
 ];
-export const PR_BRIDGE_API_COUNT = 1342;
+export const PR_BRIDGE_API_COUNT = 1341;
 export const PR_BRIDGE_SOURCE_VERSION = "1.4.8";
 export const PR_BRIDGE_SOURCE_REVISION = "59fbcb60eddeb15aac35b62061c5ef5c330623ae";
