@@ -69,10 +69,10 @@ export const PR_BRIDGE_API = [
     "module": "core",
     "context": "shared",
     "signature": "pr_lib.mergeJson(path, changes, options)",
-    "detail": "Mescla recursivamente dados novos de uma tabela (changes) em um arquivo JSON existente no disco, preservando as chaves anteriores.",
+    "detail": "Atualiza o JSON por mesclagem superficial de chaves ou callback. Tabelas aninhadas são substituídas, não mescladas recursivamente. Retorna true, dados atualizados e metadados, ou false e motivo.",
     "directory": "pr_bridge/bridge/core.lua; pr_bridge/init.lua",
     "tags": "core, merge, json, shared",
-    "example": "local result = pr_lib.mergeJson('@my_resource/data/config.json', {}, {})\nprint('Resultado:', result)"
+    "example": "local ok, data, info = pr_lib.mergeJson('@my_resource/data/config.json', { enabled = true })\nprint(ok, data, info)"
   },
   {
     "module": "core",
@@ -87,19 +87,19 @@ export const PR_BRIDGE_API = [
     "module": "core",
     "context": "shared",
     "signature": "pr_lib.saveJson(path, value, options)",
-    "detail": "Serializa value com json.encode e grava no recurso/caminho resolvido. Retorna true e detalhes somente para retorno nativo true/1; falhas retornam false e motivo. Não garante indentação nem backup; no servidor, use saveJsonRecovery para proteção adicional.",
+    "detail": "Serializa o valor com json.encode e grava no caminho resolvido, sem garantir indentação ou backup. Retorna true e metadados, ou false e motivo.",
     "directory": "pr_bridge/bridge/core.lua; pr_bridge/init.lua",
     "tags": "core, save, json, shared",
-    "example": "local result = pr_lib.saveJson('@my_resource/data/config.json', {}, {})\nprint('Retorno da operação:', result)"
+    "example": "local ok, info = pr_lib.saveJson('@my_resource/data/config.json', { enabled = true })\nprint(ok, info)"
   },
   {
     "module": "core",
     "context": "shared",
     "signature": "pr_lib.updateJson(path, changes, options)",
-    "detail": "Mescla recursivamente dados novos de uma tabela (changes) em um arquivo JSON existente no disco, preservando as chaves anteriores.",
+    "detail": "Atualiza o JSON por mesclagem superficial de chaves ou callback. Tabelas aninhadas são substituídas, não mescladas recursivamente. Retorna true, dados atualizados e metadados, ou false e motivo.",
     "directory": "pr_bridge/bridge/core.lua; pr_bridge/init.lua",
     "tags": "core, update, json, shared",
-    "example": "local result = pr_lib.updateJson('@my_resource/data/config.json', {}, {})\nprint('Retorno da operação:', result)"
+    "example": "local ok, data, info = pr_lib.updateJson('@my_resource/data/config.json', { enabled = true })\nprint(ok, data, info)"
   },
   {
     "module": "core",
@@ -114,10 +114,10 @@ export const PR_BRIDGE_API = [
     "module": "core",
     "context": "shared",
     "signature": "pr_lib.writeJson(path, value, options)",
-    "detail": "Serializa uma tabela Lua (value) em formato JSON identado e legível, gravando-a no caminho (path).",
+    "detail": "Serializa o valor com json.encode e grava no caminho resolvido, sem garantir indentação ou backup. Retorna true e metadados, ou false e motivo.",
     "directory": "pr_bridge/bridge/core.lua; pr_bridge/init.lua",
     "tags": "core, write, json, shared",
-    "example": "local result = pr_lib.writeJson('@my_resource/data/config.json', {}, {})\nprint('Retorno da operação:', result)"
+    "example": "local ok, info = pr_lib.writeJson('@my_resource/data/config.json', { enabled = true })\nprint(ok, info)"
   },
   {
     "module": "locale",
@@ -195,19 +195,19 @@ export const PR_BRIDGE_API = [
     "module": "cache",
     "context": "shared",
     "signature": "pr_lib.cache(key, callback, timeout)",
-    "detail": "Obtém o valor associado a uma chave. Caso não exista, executa a função de callback, persiste o seu retorno sob o tempo limite definido em timeout (milissegundos) e então entrega o dado retornado.",
+    "detail": "Retorna o valor armazenado ou executa o callback fornecido explicitamente quando ausente ou expirado. TTL em milissegundos; não executa coleta automática.",
     "directory": "pr_bridge/bridge/cache/shared.lua; pr_bridge/bridge/cache/central.lua",
     "tags": "cache, shared, invalidação, estado, memória",
-    "example": "local result = pr_lib.cache('example_key', function(value) print('Callback:', value) end, 1)\nprint('Retorno da operação:', result)"
+    "example": "local value = pr_lib.cache('demo:settings', function()\n    return { enabled = true }\nend, 5000)\nprint(value.enabled)"
   },
   {
     "module": "cache",
     "context": "shared",
     "signature": "pr_lib.cache.call(key, callback, timeout)",
-    "detail": "Obtém o valor associado a uma chave. Caso não exista, executa a função de callback, persiste o seu retorno sob o tempo limite definido em timeout (milissegundos) e então entrega o dado retornado.",
+    "detail": "Retorna o valor armazenado ou executa o callback fornecido explicitamente quando ausente ou expirado. TTL em milissegundos; não executa coleta automática.",
     "directory": "pr_bridge/bridge/cache/shared.lua; pr_bridge/bridge/cache/central.lua",
     "tags": "cache, call, shared, invalidação, estado, memória",
-    "example": "local result = pr_lib.cache.call('example_key', function(value) print('Callback:', value) end, 1)\nprint('Resultado:', result)"
+    "example": "local value = pr_lib.cache.call('demo:settings', function()\n    return { enabled = true }\nend, 5000)\nprint(value.enabled)"
   },
   {
     "module": "cache",
@@ -267,19 +267,19 @@ export const PR_BRIDGE_API = [
     "module": "cache",
     "context": "shared",
     "signature": "pr_lib.cache.onChange(key, callback)",
-    "detail": "Assina a alteração de uma chave de cache específica. O callback recebe (newValue, oldValue) quando o dado correspondente mudar.",
+    "detail": "Registra listener legado cancelável e retorna função de cancelamento e ID. O cache passivo não invoca callbacks automaticamente.",
     "directory": "pr_bridge/bridge/cache/shared.lua; pr_bridge/bridge/cache/central.lua",
     "tags": "cache, on, change, shared, invalidação, estado, memória",
-    "example": "local result = pr_lib.cache.onChange('example_key', function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "local cancel, id = pr_lib.cache.onChange('demo:settings', function(value)\n    print(value)\nend)\nprint(id)\ncancel()"
   },
   {
     "module": "cache",
     "context": "shared",
     "signature": "pr_lib.cache.remember(key, callback, timeout)",
-    "detail": "Obtém o valor associado a uma chave. Caso não exista, executa a função de callback, persiste o seu retorno sob o tempo limite definido em timeout (milissegundos) e então entrega o dado retornado.",
+    "detail": "Retorna o valor armazenado ou executa o callback fornecido explicitamente quando ausente ou expirado. TTL em milissegundos; não executa coleta automática.",
     "directory": "pr_bridge/bridge/cache/shared.lua; pr_bridge/bridge/cache/central.lua",
     "tags": "cache, remember, shared, invalidação, estado, memória",
-    "example": "local result = pr_lib.cache.remember('example_key', function(value) print('Callback:', value) end, 1)\nprint('Resultado:', result)"
+    "example": "local value = pr_lib.cache.remember('demo:settings', function()\n    return { enabled = true }\nend, 5000)\nprint(value.enabled)"
   },
   {
     "module": "cache",
@@ -375,19 +375,19 @@ export const PR_BRIDGE_API = [
     "module": "cache",
     "context": "shared",
     "signature": "pr_lib.cache:onChange(key, callback)",
-    "detail": "Executa os dados ou a operação “on change” por meio da API pública do módulo `cache`.",
+    "detail": "Registra listener legado cancelável e retorna função de cancelamento e ID. O cache passivo não invoca callbacks automaticamente.",
     "directory": "pr_bridge/bridge/cache/shared.lua; pr_bridge/bridge/cache/central.lua",
     "tags": "cache, on, change, shared, invalidação, estado, memória",
-    "example": "local result = pr_lib.cache:onChange('example_key', function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "local cancel, id = pr_lib.cache:onChange('demo:settings', function(value)\n    print(value)\nend)\nprint(id)\ncancel()"
   },
   {
     "module": "cache",
     "context": "shared",
     "signature": "pr_lib.cache:remember(key, callback, ttl?)",
-    "detail": "Executa os dados ou a operação “remember” por meio da API pública do módulo `cache`.",
+    "detail": "Retorna o valor armazenado ou executa o callback fornecido explicitamente quando ausente ou expirado. TTL em milissegundos; não executa coleta automática.",
     "directory": "pr_bridge/bridge/cache/shared.lua; pr_bridge/bridge/cache/central.lua",
     "tags": "cache, remember, shared, invalidação, estado, memória",
-    "example": "local result = pr_lib.cache:remember('example', function(value) print('Callback:', value) end)\nprint('Resultado:', result)"
+    "example": "local value = pr_lib.cache:remember('demo:settings', function()\n    return { enabled = true }\nend, 5000)\nprint(value.enabled)"
   },
   {
     "module": "cache",
