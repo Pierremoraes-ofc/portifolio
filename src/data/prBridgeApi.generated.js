@@ -9195,10 +9195,10 @@ export const PR_BRIDGE_API = [
     "module": "core",
     "context": "shared",
     "signature": "pr_lib.addExports(name, callback)",
-    "detail": "Registra export(s) no resource consumidor a partir de uma função ou mapa de callbacks.",
+    "detail": "Registra exports no recurso consumidor: nome e função, função e nome, função com nome inferível, nome global ou mapa de callbacks. Registro individual retorna true ou false e motivo; mapa retorna true e lista ordenada de nomes, ou false, motivo e nome que falhou. O mapa não é atômico: registros anteriores podem permanecer. Aliases: addExport, AddExport e AddExports.",
     "directory": "init.lua",
     "tags": "",
-    "example": "local result = pr_lib.addExports('example:action', function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "local ok, reason = pr_lib.addExports('GetStatus', function()\n    return { ready = true }\nend)\nif not ok then print(reason) end"
   },
   {
     "module": "core",
@@ -10779,10 +10779,10 @@ export const PR_BRIDGE_API = [
     "module": "addExports",
     "context": "client/server",
     "signature": "pr_lib.addExports(name, callback?)",
-    "detail": "Registra export no recurso consumidor; aceita mapa nome→função, nome/função, função/nome, função inferível ou nome global. Retorna true ou false/motivo. Aliases addExport/AddExport/AddExports.",
+    "detail": "Registra exports no recurso consumidor: nome e função, função e nome, função com nome inferível, nome global ou mapa de callbacks. Registro individual retorna true ou false e motivo; mapa retorna true e lista ordenada de nomes, ou false, motivo e nome que falhou. O mapa não é atômico: registros anteriores podem permanecer. Aliases: addExport, AddExport e AddExports.",
     "directory": "init.lua",
     "tags": "addExports, client/server, entradas públicas antes ausentes do índice, add, exports",
-    "example": "local result = pr_lib.addExports('example:action', function(value) print('Callback:', value) end)\nprint('Retorno da operação:', result)"
+    "example": "local ok, reason = pr_lib.addExports('GetStatus', function()\n    return { ready = true }\nend)\nif not ok then print(reason) end"
   },
   {
     "module": "getLocales",
@@ -10851,19 +10851,19 @@ export const PR_BRIDGE_API = [
     "module": "frameworkRouting",
     "context": "shared",
     "signature": "pr_lib.frameworkRouting.select(supported)",
-    "detail": "Escolhe um único destino dentre uma lista de frameworks aceitos pelo consumidor, dando prioridade ao core realmente ativo; só considera fachadas quando permitido em Config.compatFramework. Retorna nome canônico ou nil.",
+    "detail": "Prioriza o backend ativo exato, depois compatibilidade nativa QB em QBX. Sem rota nativa, retorna ESX ou QB conforme a ordem da lista e Config.compatFramework; QB exige compatQBCore diferente de false. Retorna nome canônico ou nil.",
     "directory": "bridge/compat/framework_routing.lua",
     "tags": "frameworkRouting, shared, provider, framework, roteamento, seleção",
-    "example": "local supported = { 'qb', 'esx' }\nlocal result = pr_lib.frameworkRouting.select(supported)\nprint('Rota selecionada:', result)"
+    "example": "local route = pr_lib.frameworkRouting.select({ 'es_extended', 'qb-core', 'qbx_core', 'forge-core' })\nif route then print(route) end"
   },
   {
     "module": "frameworkRouting",
     "context": "shared",
     "signature": "pr_lib.frameworkRouting.assertAllowed(source, owner)",
-    "detail": "Verifica se o consumidor pode adquirir uma fachada de framework; lê declarações pr_bridge_framework do manifesto e bloqueia compatibilidade incorreta contra um core nativo. Pode lançar erro.",
+    "detail": "Lê e armazena declarações pr_bridge_framework do manifesto do consumidor. Lança erro quando a fachada solicitada difere da rota nativa selecionada. Não retorna booleano de autorização; ausência de erro indica que a verificação passou. Ignora owner ausente ou pr_bridge.",
     "directory": "bridge/compat/framework_routing.lua",
     "tags": "frameworkRouting, shared, provider, framework, segurança, contrato",
-    "example": "local consumer = GetCurrentResourceName()\nlocal ok, err = pcall(pr_lib.frameworkRouting.assertAllowed, 'esx', consumer)\nprint('Permitido:', ok, err)"
+    "example": "local ok, err = pcall(pr_lib.frameworkRouting.assertAllowed, 'esx', GetCurrentResourceName())\nif not ok then print(err) end"
   },
   {
     "module": "frameworkRouting",
