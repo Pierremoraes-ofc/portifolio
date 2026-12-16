@@ -294,9 +294,33 @@ function nativeEnglish(entry) {
   if (/Lua/i.test(description) && /módulo|chunk|module/i.test(description)) extra += ' Works with Lua modules or chunks.';
   return action + ' the "' + pretty + '" operation through the ' + module + ' API.' + extra + ' Refer to the linked source for exact argument constraints and adapter-specific behavior.';
 }
+const REVIEWED_EN = {
+  "pr_lib.deleteJson(path)": "Overwrites the JSON file with null; does not physically remove it. Returns true and metadata, or false and a reason.",
+  "pr_lib.settings.get(domain, fallback?)": "Returns a defensive copy of locale or interface data, or fallback. Consumers query the pr_bridge GetCachedState export; the host reads its local record.",
+  "pr_lib.settings.snapshot(domain)": "Returns a defensive copy of the epoch, revision and data record, or nil.",
+  "pr_lib.settings.publish(domain, data)": "Available only on the pr_bridge server host. Publishes a versioned local record, updates the cache and returns a copy. Does not itself perform network delivery, authorization or persistence.",
+  "pr_lib.openVisualAdminMenu(parentMenu)": "Opens the global visual administration panel. The server checks administrative ACE permissions, validates and persists interface settings with JSON recovery, and publishes the interface domain. Forge Core owns client delivery. Studio requests reject stale revisions and are rate limited to 250 ms per player.",
+  "lang:locale(newLocale)": "Gets or changes the normalized locale identifier without automatically reloading translation files.",
+  "lang:extend(phrases, prefix)": "Adds phrases, flattening nested tables into dot-separated keys. Returns no value.",
+  "lang:replace(phrases)": "Replaces all phrases with a new dictionary. Returns no value.",
+  "lang:delete(phraseTarget, prefix)": "Deletes a literal string key or recursively removes keys described by a table with dot-separated prefixes. Returns no value.",
+  "lang:t(key, substitutions)": "Returns the translated phrase with named token interpolation or string.format arguments; missing phrases return the key when no fallback exists.",
+  "lang:getAll()": "Returns a new table containing the instance phrases for use by consumers, including NUI.",
+  "pr_lib.frameworkRouting.select(supported)": "Prefers the exact active backend, then native QB compatibility on QBX. Otherwise selects ESX or QB according to list order and compatibility configuration, or returns nil.",
+  "pr_lib.frameworkRouting.assertAllowed(source, owner)": "Checks cached manifest declarations and raises an error when a requested facade conflicts with the selected native route. Does not return an authorization boolean."
+};
 export function localizedDetail(entry, locale) {
   if (locale === 'pt-BR') return entry.detail;
-  return entry.detailEn || nativeEnglish(entry);
+  if (entry.module === 'database' && entry.context === 'client') {
+    const method = entry.signature.split('(')[0].split('.').pop();
+    if (method === 'isReady') return 'Always returns false on the client; SQL access is server-side only.';
+    if (method === 'GetResourceName') return 'Returns nil on the client; no SQL driver is active in this context.';
+    return 'Client compatibility stub: does not execute SQL, returns nil and calls the supplied callback with nil. Execute queries on the server.';
+  }
+  if (/^pr_lib\.(mergeJson|updateJson)\(/.test(entry.signature)) return 'Updates JSON using a shallow merge or callback. Nested tables are replaced, not recursively merged. Returns true, updated data and metadata, or false and a reason.';
+  if (/^pr_lib\.(saveJson|writeJson)\(/.test(entry.signature)) return 'Encodes and writes JSON without guaranteeing indentation or backup. Returns true and metadata, or false and a reason.';
+  if (/^pr_lib\.addExports\(/.test(entry.signature)) return 'Registers exports in the consumer resource. Accepts a name and function, reversed arguments, an inferable function, a global name or a callback map. Batch registration returns a sorted list on success or false, reason and failed name; earlier registrations may remain.';
+  return REVIEWED_EN[entry.signature] || entry.detailEn || nativeEnglish(entry);
 }
 export function parameterDescription(raw, locale) {
   const p = raw.trim().replace(/\?$/, '');
@@ -319,6 +343,8 @@ export function getReturnInfo(entry) {
   const method = sig.split('(')[0].split(/[.:]/).pop() || '';
   const description = entry.detail || '';
   const desc = description.toLowerCase();
+  if (entry.module === 'database' && entry.context === 'client') return { kind: 'value', detail: sig.includes('.isReady(') ? ['Sempre false no cliente.', 'Always false on the client.'] : ['Retorna nil no cliente.', 'Returns nil on the client.'] };
+  if (/^lang:(extend|replace|delete)\(/.test(sig) || sig.includes('frameworkRouting.assertAllowed(')) return { kind: 'none' };
   if (/^pr_lib\.(load|loadModule)\(/.test(sig)) return { kind: 'module', detail: TERMS[method] };
   if (/^pr_lib\.loadFile\(/.test(sig)) return { kind: 'function', detail: TERMS.loadFile };
   if (/^pr_lib\.(loadJson|readJson)\(/.test(sig)) return { kind: 'table', detail: TERMS[method] };
