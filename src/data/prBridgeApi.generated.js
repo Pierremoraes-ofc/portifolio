@@ -2751,7 +2751,7 @@ export const PR_BRIDGE_API = [
     "module": "interface",
     "context": "client",
     "signature": "pr_lib.openVisualAdminMenu(parentMenu)",
-    "detail": "Abre o painel administrativo global da interface e consulta sua configuração atual. A paleta, a opacidade e as posições de registerContext, metadata, alertDialog, inputDialog, registerMenu, notify, progress e TextUI ficam persistidas em interface/data/config.json e sincronizadas por state bag global. O comando /pr_ui_admin abre o mesmo painel; parentMenu pode apontar para um contexto pai e manter o botão de voltar.",
+    "detail": "Abre o painel visual global no cliente; /pr_ui_admin é a entrada administrativa alternativa. O servidor valida ACE forge-core.admin, command.pr_ui_admin, pr_bridge.ui.admin ou group.admin. Configura branding, paleta, posições, componentes, radial, progresso, notificações, menus, target, interact e bubble. Salva em interface/data/config.json via recuperação JSON e publica o domínio interface; o Forge Core é responsável pela entrega aos clientes. O Studio rejeita revisões desatualizadas (stale_config) e limita requisições a intervalos de 250 ms por jogador.",
     "directory": "pr_bridge/interface/client/ui.lua; pr_bridge/interface/client/host.lua; pr_bridge/interface/server/config.lua",
     "tags": "interface, open, visual, admin, menu, client, contexto, nui",
     "example": "local result = pr_lib.openVisualAdminMenu('main_menu')\nprint('Resultado:', result)"
@@ -9978,28 +9978,28 @@ export const PR_BRIDGE_API = [
     "module": "settings",
     "context": "client/server",
     "signature": "pr_lib.settings.get(domain, fallback?)",
-    "detail": "Retorna dados locais de locale ou interface, ou fallback. A tabela é referência interna somente para leitura; consumidores externos devem preferir cache.GetResourceState.",
+    "detail": "Retorna cópia defensiva dos dados de locale ou interface, ou fallback. No consumidor, consulta GetCachedState do pr_bridge; no host, usa o registro local.",
     "directory": "bridge/settings.lua",
     "tags": "settings, client/server, configuração global em memória, get",
-    "example": "local result = pr_lib.settings.get('status')\nprint('Resultado:', result)"
+    "example": "local config = pr_lib.settings.get('interface', {})\nprint(json.encode(config))"
   },
   {
     "module": "settings",
     "context": "client/server",
     "signature": "pr_lib.settings.snapshot(domain)",
-    "detail": "Retorna cópia defensiva do registro completo { epoch, revision, data } ou nil.",
+    "detail": "Retorna cópia defensiva do registro { epoch, revision, data } ou nil; consumidores consultam o export GetCachedState.",
     "directory": "bridge/settings.lua",
     "tags": "settings, client/server, configuração global em memória, snapshot",
-    "example": "local result = pr_lib.settings.snapshot('status')\nprint('Resultado:', result)"
+    "example": "local record = pr_lib.settings.snapshot('interface')\nif record then print(record.epoch, record.revision) end"
   },
   {
     "module": "settings",
     "context": "server",
     "signature": "pr_lib.settings.publish(domain, data)",
-    "detail": "Publica locale ou interface com revisão/geração, atualiza cache e envia mudança aos clientes. Não existe no objeto settings de recursos consumidores; não substitui validação administrativa nem persistência.",
+    "detail": "Disponível somente no host pr_bridge server-side. Publica registro local versionado de locale ou interface, atualiza cache e retorna cópia do registro. Não realiza entrega de rede, autorização administrativa ou persistência por si só.",
     "directory": "bridge/settings.lua",
     "tags": "settings, server, publicação de configuração global, publish",
-    "example": "local result = pr_lib.settings.publish('status', {})\nprint('Resultado:', result)"
+    "example": "-- Only inside the pr_bridge server host\nlocal record = pr_lib.settings.publish('locale', { name = 'pt-br' })\nprint(record.revision)"
   },
   {
     "module": "player",
