@@ -874,6 +874,47 @@ dependency 'ox_target'
 
 lib.registerContext({...})
 exports.ox_target:addLocalEntity(entity, options)`},
+      {
+  "id": "nui-host",
+  "title": {
+    "pt": "Arquitetura NUI e ciclo de vida",
+    "en": "NUI architecture and lifecycle"
+  },
+  "text": {
+    "pt": "O resource pr_bridge é o proprietário do ui_page. O host encaminha mensagens action/data para o renderer Svelte ou Vue; o Studio utiliza Svelte temporariamente. Resources consumidores devem usar a API pública, não depender dos callbacks internos do host.",
+    "en": "The pr_bridge resource owns the ui_page. Its host forwards action/data messages to the Svelte or Vue renderer; Studio temporarily uses Svelte. Consumers should use the public API rather than depend on internal host callbacks."
+  },
+  "cards": [
+    [
+      "Context",
+      "context:select, context:hover, context:close, context:back"
+    ],
+    [
+      "Menu",
+      "menu:selected, menu:side, menu:check, menu:confirm, menu:close"
+    ],
+    [
+      "Dialogs",
+      "alert:result, alert:close, input:submit, input:close"
+    ],
+    [
+      "Skill Check",
+      "skillcheck:result — token, boolean, reason"
+    ],
+    [
+      "Radial",
+      "radial:select, radial:back, radial:close"
+    ],
+    [
+      "Studio",
+      "studio:save, studio:close, ui:ready"
+    ]
+  ],
+  "note": {
+    "pt": "Callbacks de interface não constituem autorização server-side. O Studio envia solicitações ao servidor com revisão, aguarda resposta por até 8 segundos e reaplica o tema após sucesso. ui:ready restaura a configuração e atualiza overlays após remontagem. ApplyVisualConfig recebe registros explicitamente; não existe observador genérico de cache para distribuição automática.",
+    "en": "UI callbacks do not constitute server-side authorization. Studio sends revision-aware requests to the server, waits up to eight seconds, and reapplies the theme on success. ui:ready restores configuration and refreshes overlays after remounting. ApplyVisualConfig receives explicitly delivered records; no generic cache observer distributes them automatically."
+  }
+},
       {id:'callbacks',title:{pt:'Callbacks e segurança',en:'Callbacks & security'},text:{pt:'O runtime possui callbacks legacy e secure, preserva múltiplos retornos inclusive posições nil e pode aplicar controle de ambiente, rate-limit/contratos e autorização. Comandos e ACE também são normalizados.',en:'Runtime supports legacy and secure callbacks, preserves multi-return values including nil positions, and can apply environment/rate-limit/authorization rules. Commands and ACE are normalized as well.'}},
       {id:'persistence',title:{pt:'Persistência e runtime',en:'Persistence & runtime'},text:{pt:'A v1.4.2 reforçou persistência JSON com backup/recovery, locks locais, batch writes e tentativa de restauração. O bridge também centraliza cache de resource state e sincronização de preferências/configuração.',en:'v1.4.2 hardened JSON persistence with backup/recovery, local locks, batch writes and restoration attempts. It also centralizes resource-state caching and synchronized configuration.'}},
       {id:'integration',title:{pt:'Integração de um resource',en:'Consumer integration'},code:`-- fxmanifest.lua
