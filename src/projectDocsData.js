@@ -915,6 +915,33 @@ exports.ox_target:addLocalEntity(entity, options)`},
     "en": "UI callbacks do not constitute server-side authorization. Studio sends revision-aware requests to the server, waits up to eight seconds, and reapplies the theme on success. ui:ready restores configuration and refreshes overlays after remounting. ApplyVisualConfig receives explicitly delivered records; no generic cache observer distributes them automatically."
   }
 },
+      {
+  "id": "migration-guide",
+  "title": {
+    "pt": "Migração e diagnóstico",
+    "en": "Migration and troubleshooting"
+  },
+  "steps": {
+    "pt": [
+      "Identifique o framework e os providers realmente iniciados.",
+      "Configure os adapters e desative provides que conflitam com recursos originais.",
+      "Importe @pr_bridge/init.lua nos consumidores novos e selecione apenas uma rota de framework.",
+      "Migre uma categoria por vez e valide assinaturas, retornos e contexto client/server.",
+      "Teste callbacks, persistência, permissões e interfaces em ambiente de homologação."
+    ],
+    "en": [
+      "Identify the actual running framework and providers.",
+      "Configure adapters and disable provides that conflict with original resources.",
+      "Import @pr_bridge/init.lua in new consumers and select exactly one framework route.",
+      "Migrate one category at a time and validate signatures, returns and client/server context.",
+      "Test callbacks, persistence, permissions and interfaces in a staging environment."
+    ]
+  },
+  "note": {
+    "pt": "Não presuma equivalência integral com ox_lib ou ox_target. Verifique o contrato de cada função e o adapter ativo. A presença de um alias não comprova a disponibilidade de todas as operações.",
+    "en": "Do not assume full equivalence with ox_lib or ox_target. Verify each function contract and the active adapter. An alias does not establish support for every operation."
+  }
+},
       {id:'callbacks',title:{pt:'Callbacks e segurança',en:'Callbacks & security'},text:{pt:'O runtime possui callbacks legacy e secure, preserva múltiplos retornos inclusive posições nil e pode aplicar controle de ambiente, rate-limit/contratos e autorização. Comandos e ACE também são normalizados.',en:'Runtime supports legacy and secure callbacks, preserves multi-return values including nil positions, and can apply environment/rate-limit/authorization rules. Commands and ACE are normalized as well.'}},
       {id:'persistence',title:{pt:'Persistência e runtime',en:'Persistence & runtime'},text:{pt:'A v1.4.2 reforçou persistência JSON com backup/recovery, locks locais, batch writes e tentativa de restauração. O bridge também centraliza cache de resource state e sincronização de preferências/configuração.',en:'v1.4.2 hardened JSON persistence with backup/recovery, local locks, batch writes and restoration attempts. It also centralizes resource-state caching and synchronized configuration.'}},
       {id:'integration',title:{pt:'Integração de um resource',en:'Consumer integration'},code:`-- fxmanifest.lua
