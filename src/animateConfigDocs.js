@@ -80,6 +80,7 @@ export const ANIMATE_CONFIG_DOC = {
         "pt": "Capturas reais do PR Animate Config, exibindo a interface original do FiveM: editor de animações e props, seleção visual de ossos, prévia com chroma key, edição com gizmo 3D e exportação de configurações. Clique em uma imagem para abrir em tamanho maior.",
         "en": "Original PR Animate Config screenshots from FiveM, showing the animation and prop editor, visual bone selection, chroma-key preview, 3D gizmo editing and configuration exports. Click a screenshot to view it full-size."
       },
+      "videoId": "bgRFSzOcSuI",
       "gallery": [
         [
           "Editor de animações e conexão de props",
@@ -100,7 +101,29 @@ export const ANIMATE_CONFIG_DOC = {
         [
           "Gerador de configurações Lua, JSON e Scully",
           "./animate-config/capture-05.png"
-        ]
+        ],
+
+  [
+    "Timeline de animações e props",
+    "./animate-config/capture-06.webp",
+    "Animation and prop timeline"
+  ],
+  [
+    "Rotação de props com gizmo 3D",
+    "./animate-config/capture-07.webp",
+    "3D gizmo prop rotation"
+  ],
+  [
+    "Seleção visual de ossos e múltiplos props",
+    "./animate-config/capture-08.webp",
+    "Visual bone selection and multiple props"
+  ],
+  [
+    "Edição de blocos e intervalos na timeline",
+    "./animate-config/capture-09.webp",
+    "Timeline block and interval editing"
+  ]
+
       ]
     },
     {
