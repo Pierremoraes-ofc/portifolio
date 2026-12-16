@@ -225,7 +225,7 @@ export const PR_BRIDGE_API = [
     "detail": "Busca um valor anteriormente guardado no cache. Se a chave não existir ou for nula, retorna o valor de fallback.",
     "directory": "pr_bridge/bridge/cache/shared.lua; pr_bridge/bridge/cache/central.lua",
     "tags": "cache, get, shared, invalidação, estado, memória",
-    "example": "local result = pr_lib.cache.get('example', {})\nprint('Resultado:', result)"
+    "example": "local value = pr_lib.cache.get('demo:settings', {})\nprint(json.encode(value))"
   },
   {
     "module": "cache",
@@ -315,7 +315,7 @@ export const PR_BRIDGE_API = [
     "detail": "Obtém os dados ou a operação “get” usando a ponte normalizada do módulo.",
     "directory": "pr_bridge/bridge/cache/shared.lua; pr_bridge/bridge/cache/central.lua",
     "tags": "cache, get, shared, invalidação, estado, memória",
-    "example": "local result = pr_lib.cache:get('example')\nprint('Resultado:', result)"
+    "example": "local value = pr_lib.cache:get('demo:settings', {})\nprint(json.encode(value))"
   },
   {
     "module": "cache",
@@ -396,7 +396,7 @@ export const PR_BRIDGE_API = [
     "detail": "Define ou atualiza os dados ou a operação “set” usando a autoridade do módulo.",
     "directory": "pr_bridge/bridge/cache/shared.lua; pr_bridge/bridge/cache/central.lua",
     "tags": "cache, set, shared, invalidação, estado, memória",
-    "example": "local result = pr_lib.cache:set('example', {})\nprint('Resultado:', result)"
+    "example": "pr_lib.cache:set('demo:settings', { enabled = true }, 5000)\nprint(pr_lib.cache:get('demo:settings'))"
   },
   {
     "module": "cache",
@@ -774,7 +774,7 @@ export const PR_BRIDGE_API = [
     "detail": "Retorna a contagem exata daquele item no inventário.",
     "directory": "pr_bridge/bridge/framework_normalizer.lua; pr_bridge/bridge/frameworks/*/client.lua",
     "tags": "framework, get, item, count, client",
-    "example": "local result = pr_lib.framework.GetItemCount('example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\nlocal result = pr_lib.framework.GetItemCount('water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "framework",
@@ -783,7 +783,7 @@ export const PR_BRIDGE_API = [
     "detail": "Retorna a contagem exata daquele item no inventário.",
     "directory": "pr_bridge/bridge/framework_normalizer.lua; pr_bridge/bridge/frameworks/*/server.lua",
     "tags": "framework, get, item, count, server",
-    "example": "local source = 1 -- substitua pelo source real recebido no servidor\nlocal result = pr_lib.framework.GetItemCount(source, 'example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.framework.GetItemCount(source, 'water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "framework",
@@ -1215,7 +1215,7 @@ export const PR_BRIDGE_API = [
     "detail": "Verifica se o jogador possui o item com a quantidade especificada.",
     "directory": "pr_bridge/bridge/framework_normalizer.lua; pr_bridge/bridge/frameworks/*/client.lua",
     "tags": "framework, has, item, client",
-    "example": "local result = pr_lib.framework.HasItem('example', 1, {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\nlocal result = pr_lib.framework.HasItem('water', 1, {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "framework",
@@ -1224,7 +1224,7 @@ export const PR_BRIDGE_API = [
     "detail": "Verifica se o jogador possui o item com a quantidade especificada.",
     "directory": "pr_bridge/bridge/framework_normalizer.lua; pr_bridge/bridge/frameworks/*/server.lua",
     "tags": "framework, has, item, server",
-    "example": "local source = 1 -- substitua pelo source real recebido no servidor\nlocal result = pr_lib.framework.HasItem(source, 'example', 1, {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.framework.HasItem(source, 'water', 1, {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "framework",
@@ -1539,7 +1539,7 @@ export const PR_BRIDGE_API = [
     "detail": "Validam limites físicos (peso total, volume ou slots livres) de um inventário para determinar se novos itens podem ser adicionados.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, can, carry, amount, server",
-    "example": "local result = pr_lib.inventory.CanCarryAmount(source, 'example')\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.CanCarryAmount(source, 'water')\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -1548,7 +1548,7 @@ export const PR_BRIDGE_API = [
     "detail": "Validam limites físicos (peso total, volume ou slots livres) de um inventário para determinar se novos itens podem ser adicionados.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, can, carry, item, server",
-    "example": "local result = pr_lib.inventory.CanCarryItem(source, 'example', 1, {})\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.CanCarryItem(source, 'water', 1, {})\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -1827,7 +1827,7 @@ export const PR_BRIDGE_API = [
     "detail": "Verificações de estoque de itens.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/client.lua",
     "tags": "inventory, get, item, count, client",
-    "example": "local result = pr_lib.inventory.GetItemCount('example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\nlocal result = pr_lib.inventory.GetItemCount('water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -1836,7 +1836,7 @@ export const PR_BRIDGE_API = [
     "detail": "Verificações de estoque de itens.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, get, item, count, server",
-    "example": "local result = pr_lib.inventory.GetItemCount(source, 'example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.GetItemCount(source, 'water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -1908,7 +1908,7 @@ export const PR_BRIDGE_API = [
     "detail": "Retorna uma lista de números de slots que contêm o item pesquisado.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, get, item, slots, server",
-    "example": "local result = pr_lib.inventory.GetItemSlots(source, 'example', {})\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.GetItemSlots(source, 'water', {})\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -1989,7 +1989,7 @@ export const PR_BRIDGE_API = [
     "detail": "Utilitários avançados de pesquisa de slots por critério de itens correspondentes ou vazios.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, get, slot, for, item, server",
-    "example": "local result = pr_lib.inventory.GetSlotForItem(source, 'example', {})\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.GetSlotForItem(source, 'water', {})\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -1998,7 +1998,7 @@ export const PR_BRIDGE_API = [
     "detail": "Utilitários avançados de pesquisa de slots por critério de itens correspondentes ou vazios.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/client.lua",
     "tags": "inventory, get, slot, ids, with, item, client",
-    "example": "local result = pr_lib.inventory.GetSlotIdsWithItem('example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\nlocal result = pr_lib.inventory.GetSlotIdsWithItem('water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -2007,7 +2007,7 @@ export const PR_BRIDGE_API = [
     "detail": "Utilitários avançados de pesquisa de slots por critério de itens correspondentes ou vazios.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, get, slot, ids, with, item, server",
-    "example": "local result = pr_lib.inventory.GetSlotIdsWithItem(source, 'example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.GetSlotIdsWithItem(source, 'water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -2016,7 +2016,7 @@ export const PR_BRIDGE_API = [
     "detail": "Utilitários avançados de pesquisa de slots por critério de itens correspondentes ou vazios.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/client.lua",
     "tags": "inventory, get, slot, id, with, item, client",
-    "example": "local result = pr_lib.inventory.GetSlotIdWithItem('example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\nlocal result = pr_lib.inventory.GetSlotIdWithItem('water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -2025,7 +2025,7 @@ export const PR_BRIDGE_API = [
     "detail": "Utilitários avançados de pesquisa de slots por critério de itens correspondentes ou vazios.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, get, slot, id, with, item, server",
-    "example": "local result = pr_lib.inventory.GetSlotIdWithItem(source, 'example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.GetSlotIdWithItem(source, 'water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -2034,7 +2034,7 @@ export const PR_BRIDGE_API = [
     "detail": "Utilitários avançados de pesquisa de slots por critério de itens correspondentes ou vazios.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/client.lua",
     "tags": "inventory, get, slots, with, item, client",
-    "example": "local result = pr_lib.inventory.GetSlotsWithItem('example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\nlocal result = pr_lib.inventory.GetSlotsWithItem('water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -2043,7 +2043,7 @@ export const PR_BRIDGE_API = [
     "detail": "Utilitários avançados de pesquisa de slots por critério de itens correspondentes ou vazios.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, get, slots, with, item, server",
-    "example": "local result = pr_lib.inventory.GetSlotsWithItem(source, 'example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.GetSlotsWithItem(source, 'water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -2052,7 +2052,7 @@ export const PR_BRIDGE_API = [
     "detail": "Utilitários avançados de pesquisa de slots por critério de itens correspondentes ou vazios.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/client.lua",
     "tags": "inventory, get, slot, with, item, client",
-    "example": "local result = pr_lib.inventory.GetSlotWithItem('example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\nlocal result = pr_lib.inventory.GetSlotWithItem('water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -2061,7 +2061,7 @@ export const PR_BRIDGE_API = [
     "detail": "Utilitários avançados de pesquisa de slots por critério de itens correspondentes ou vazios.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, get, slot, with, item, server",
-    "example": "local result = pr_lib.inventory.GetSlotWithItem(source, 'example', {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.GetSlotWithItem(source, 'water', {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -2115,7 +2115,7 @@ export const PR_BRIDGE_API = [
     "detail": "Verificações de estoque de itens.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/client.lua",
     "tags": "inventory, has, item, client",
-    "example": "local result = pr_lib.inventory.HasItem('example', 1, {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\nlocal result = pr_lib.inventory.HasItem('water', 1, {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
@@ -2124,7 +2124,7 @@ export const PR_BRIDGE_API = [
     "detail": "Verificações de estoque de itens.",
     "directory": "pr_bridge/bridge/inventory_normalizer.lua; pr_bridge/bridge/inventories/*/server.lua",
     "tags": "inventory, has, item, server",
-    "example": "local result = pr_lib.inventory.HasItem(source, 'example', 1, {}, false)\nprint('Resultado:', result)"
+    "example": "-- Requires an item named water in the active inventory provider\n-- Execute inside a server handler with a validated player source\nlocal result = pr_lib.inventory.HasItem(source, 'water', 1, {}, false)\nprint('Resultado:', result)"
   },
   {
     "module": "inventory",
