@@ -7,8 +7,8 @@ export const ANIMATE_CONFIG_DOC = {
     "en": "Hobby • FiveM, Lua, NUI & Developer Tools"
   },
   "lead": {
-    "pt": "Editor visual de animações e props para FiveM, com gizmo 3D, seleção de ossos, prévia, geração de snippets Lua/JSON/Scully, catálogo persistente e exports para outros scripts.",
-    "en": "Visual FiveM animation and prop editor with 3D gizmo, bone selection, previews, Lua/JSON/Scully code generation, persistent catalog, and exports for other scripts."
+    "pt": "Editor visual de animações, props e roteiros multitrilha para FiveM, com partículas, cenários, gizmo 3D, catálogo persistente e exports de reprodução.",
+    "en": "Visual FiveM editor for animations, props and multitrack sequences, with particles, scenes, 3D gizmo, persistent catalog and playback exports."
   },
   "facts": [
     [
@@ -37,7 +37,7 @@ export const ANIMATE_CONFIG_DOC = {
     ],
     [
       "Manifest",
-      "v1.2.4"
+      "v1.2.8"
     ]
   ],
   "sections": [
@@ -102,28 +102,26 @@ export const ANIMATE_CONFIG_DOC = {
           "Gerador de configurações Lua, JSON e Scully",
           "./animate-config/capture-05.png"
         ],
-
-  [
-    "Timeline de animações e props",
-    "./animate-config/capture-06.webp",
-    "Animation and prop timeline"
-  ],
-  [
-    "Rotação de props com gizmo 3D",
-    "./animate-config/capture-07.webp",
-    "3D gizmo prop rotation"
-  ],
-  [
-    "Seleção visual de ossos e múltiplos props",
-    "./animate-config/capture-08.webp",
-    "Visual bone selection and multiple props"
-  ],
-  [
-    "Edição de blocos e intervalos na timeline",
-    "./animate-config/capture-09.webp",
-    "Timeline block and interval editing"
-  ]
-
+        [
+          "Timeline de animações e props",
+          "./animate-config/capture-06.webp",
+          "Animation and prop timeline"
+        ],
+        [
+          "Rotação de props com gizmo 3D",
+          "./animate-config/capture-07.webp",
+          "3D gizmo prop rotation"
+        ],
+        [
+          "Seleção visual de ossos e múltiplos props",
+          "./animate-config/capture-08.webp",
+          "Visual bone selection and multiple props"
+        ],
+        [
+          "Edição de blocos e intervalos na timeline",
+          "./animate-config/capture-09.webp",
+          "Timeline block and interval editing"
+        ]
       ]
     },
     {
@@ -133,8 +131,8 @@ export const ANIMATE_CONFIG_DOC = {
         "en": "Requirements and installation"
       },
       "text": {
-        "pt": "O manifest declara FXServer/FiveM com fx_version cerulean, jogo gta5, scripts Lua e interface NUI HTML/JavaScript. A dependência explícita é pr_bridge, utilizado para localização, keybind, notificações, debug e gizmo. O projeto não é independente do pr_bridge: inicie-o primeiro. A versão identificada no fxmanifest consultado é 1.2.4.",
-        "en": "The fxmanifest declares FXServer/FiveM (cerulean, gta5), Lua scripts, and an HTML/JavaScript NUI. pr_bridge is an explicit dependency for localization, keybindings, notifications, debugging, and the gizmo. This resource is not standalone; start pr_bridge first. The inspected fxmanifest identifies version 1.2.4."
+        "pt": "O manifest declara FXServer/FiveM com fx_version cerulean, jogo gta5, scripts Lua e interface NUI HTML/JavaScript. A dependência explícita é pr_bridge, utilizado para localização, keybind, notificações, debug e gizmo. O projeto não é independente do pr_bridge: inicie-o primeiro. A versão identificada no fxmanifest consultado é 1.2.8.",
+        "en": "The fxmanifest declares FXServer/FiveM (cerulean, gta5), Lua scripts, and an HTML/JavaScript NUI. pr_bridge is an explicit dependency for localization, keybindings, notifications, debugging, and the gizmo. This resource is not standalone; start pr_bridge first. The inspected fxmanifest identifies version 1.2.8."
       },
       "steps": {
         "pt": [
@@ -328,8 +326,8 @@ export const ANIMATE_CONFIG_DOC = {
         "en": "Timeline, pause, seek and testing"
       },
       "text": {
-        "pt": "O editor possui Reproduzir, Pausar, Parar, Limpar, velocidades rápidas 0,5×/1×/1,5× e entrada numérica de velocidade. A linha do tempo permite arrastar a posição do clipe e avançar/voltar incrementos de 0,05 s. Há uma rotina para manter pose durante a pausa e um modo Testar em movimento para verificar o comportamento fora da pose estática.",
-        "en": "The editor includes Play, Pause, Stop, Clear, quick playback speeds (0.5×, 1×, 1.5×), and a numeric speed field. The timeline supports scrubbing and ±0.05-second steps. A paused-pose holding routine and a movement-test mode allow more than static previews."
+        "pt": "A versão 1.2.8 suporta roteiros versionados com clipes, trilhas de props e partículas, eventos e cenários. O schema valida intervalos, recortes, velocidade e sobreposição. O ped possui dois slots de animação; clipes sobrepostos na mesma trilha são rejeitados.",
+        "en": "Version 1.2.8 supports versioned sequences with clips, prop and particle tracks, events and scenes. The schema validates intervals, trims, speed and overlaps. The ped has two animation slots; overlapping clips on the same lane are rejected."
       },
       "steps": {
         "pt": [
@@ -348,6 +346,57 @@ export const ANIMATE_CONFIG_DOC = {
           "Use Test in movement to catch clipping and misalignment.",
           "Return to a stable frame before capturing final offsets."
         ]
+      }
+    },
+    {
+      "id": "sequence-v2",
+      "title": {
+        "pt": "Roteiros multitrilha — schema v2",
+        "en": "Multitrack sequences — schema v2"
+      },
+      "text": {
+        "pt": "O módulo shared/sequence.lua normaliza os dados e planeja a execução; client/sequence.lua gerencia reprodução, transporte, assets e limpeza. Props possuem ações spawn, attach, detach, throw e remove; partículas possuem start e stop. Cenários podem registrar horário, clima e fundo.",
+        "en": "shared/sequence.lua normalizes data and plans execution; client/sequence.lua manages playback, transport, assets and cleanup. Prop actions are spawn, attach, detach, throw and remove; particle actions are start and stop. Scenes can store time, weather and backdrop."
+      },
+      "table": {
+        "headers": [
+          "Field",
+          "Limit"
+        ],
+        "rows": [
+          [
+            "clips",
+            "24"
+          ],
+          [
+            "tracks (prop/fx)",
+            "16"
+          ],
+          [
+            "eventLanes",
+            "16"
+          ],
+          [
+            "scenes",
+            "24"
+          ],
+          [
+            "row / lane",
+            "1–48"
+          ],
+          [
+            "rate",
+            "0.1–8.9×"
+          ],
+          [
+            "Concurrent animation slots",
+            "2"
+          ]
+        ]
+      },
+      "note": {
+        "pt": "Os limites são validações do schema, não benchmarks. O editor possui limite padrão de oito props. A duração do roteiro é determinada pela sequência; durationSeconds não sobrescreve roteiros.",
+        "en": "Limits are schema validations, not benchmarks. The editor defaults to eight props. Sequence playback follows the sequence duration; durationSeconds does not override it."
       }
     },
     {
@@ -598,6 +647,10 @@ export const ANIMATE_CONFIG_DOC = {
           "Click Copy to paste in another resource, adapting to its schema.",
           "To play by ID without duplicating implementation, save to the resource catalog and use exports."
         ]
+      },
+      "note": {
+        "pt": "Roteiros complexos não podem ser reduzidos sem perdas aos formatos Native/Scully. O gerador valida essa compatibilidade. O servidor também pode gravar export_<id>.lua ou export_<id>_function.lua; a função gerada chama PlayConfig.",
+        "en": "Complex sequences cannot be reduced losslessly to Native/Scully formats. The generator checks compatibility. The server can also write export_<id>.lua or export_<id>_function.lua; the generated function calls PlayConfig."
       }
     },
     {
@@ -695,8 +748,8 @@ export const ANIMATE_CONFIG_DOC = {
         "en": "Client-side exports API"
       },
       "text": {
-        "pt": "Os exports definidos em client/main.lua são Open, Close, Play, pr_animate, Stop, Get e GetAll. Play executa uma animação já salva no catálogo do jogador local, criando e anexando seus objetos; Stop interrompe e remove os objetos. Open/Close controlam o editor. Get/GetAll retornam dados do cache sincronizado com o servidor.",
-        "en": "client/main.lua exposes Open, Close, Play, pr_animate, Stop, Get, and GetAll. Play runs a previously saved animation for the local player, creating and attaching its props; Stop ends playback and deletes spawned props. Open/Close control the editor. Get/GetAll expose the client-side synchronized catalog."
+        "pt": "O cliente expõe Open, Close, Play, PlayConfig, pr_animate, Stop, Get e GetAll. PlayConfig aceita a configuração diretamente; Play e seu alias consultam o catálogo. Ambos aceitam options como segundo ou terceiro argumento.",
+        "en": "The client exposes Open, Close, Play, PlayConfig, pr_animate, Stop, Get and GetAll. PlayConfig accepts an entry directly; Play and its alias look up the catalog. Both accept options as the second or third argument."
       },
       "table": {
         "headers": [
@@ -717,12 +770,17 @@ export const ANIMATE_CONFIG_DOC = {
           ],
           [
             "Play",
-            "Play(id, durationSeconds?)",
+            "Play(id, durationSeconds?, options?)",
             "Reproduz configuração local pelo ID"
           ],
           [
+            "PlayConfig",
+            "PlayConfig(entry, durationSeconds?, options?)",
+            "Play a configuration directly"
+          ],
+          [
             "pr_animate",
-            "pr_animate(id, durationSeconds?)",
+            "pr_animate(id, durationSeconds?, options?)",
             "Alias de Play"
           ],
           [
@@ -751,8 +809,8 @@ export const ANIMATE_CONFIG_DOC = {
         "en": "Server-side exports API"
       },
       "text": {
-        "pt": "No servidor, Get/GetAll retornam as entradas persistidas; Play envia um evento para um jogador específico e Stop envia o encerramento ao jogador. A assinatura é diferente do cliente: Play(playerId, id, durationSeconds) e Stop(playerId). O retorno booleano de Play confirma ID válido e evento enviado, não garante que o cliente conseguiu carregar todas as assets.",
-        "en": "On the server, Get/GetAll return persisted entries; Play dispatches to a particular player and Stop dispatches termination. Signatures differ from the client: Play(playerId, id, durationSeconds), Stop(playerId). A true Play return confirms a valid ID and dispatched event, not successful loading of every asset on the client."
+        "pt": "No servidor, Get/GetAll retornam as entradas persistidas; Play envia um evento para um jogador específico e Stop envia o encerramento ao jogador. A assinatura é diferente do cliente: Play(playerId, id, durationSeconds?, options?) e Stop(playerId). O retorno booleano de Play confirma ID válido e evento enviado, não garante que o cliente conseguiu carregar todas as assets.",
+        "en": "On the server, Get/GetAll return persisted entries; Play dispatches to a particular player and Stop dispatches termination. Signatures differ from the client: Play(playerId, id, durationSeconds?, options?), Stop(playerId). A true Play return confirms a valid ID and dispatched event, not successful loading of every asset on the client."
       },
       "table": {
         "headers": [
@@ -773,7 +831,7 @@ export const ANIMATE_CONFIG_DOC = {
           ],
           [
             "Play",
-            "Play(playerId, id, durationSeconds?)",
+            "Play(playerId, id, durationSeconds?, options?)",
             "Envia reprodução para um player"
           ],
           [
@@ -783,7 +841,11 @@ export const ANIMATE_CONFIG_DOC = {
           ]
         ]
       },
-      "code": "-- server.lua de um recurso próprio\nRegisterCommand('bebersalvo', function(source)\n    if source <= 0 then return end\n    local ok = exports['pr_animateConfig']:Play(source, 'garrafa_dagua', 10)\n    if not ok then\n        print('ID de animação inexistente no catálogo')\n    end\nend, false)\n\nRegisterCommand('pararbeber', function(source)\n    if source <= 0 then return end\n    exports['pr_animateConfig']:Stop(source)\nend, false)"
+      "code": "-- server.lua de um recurso próprio\nRegisterCommand('bebersalvo', function(source)\n    if source <= 0 then return end\n    local ok = exports['pr_animateConfig']:Play(source, 'garrafa_dagua', 10)\n    if not ok then\n        print('ID de animação inexistente no catálogo')\n    end\nend, false)\n\nRegisterCommand('pararbeber', function(source)\n    if source <= 0 then return end\n    exports['pr_animateConfig']:Stop(source)\nend, false)",
+      "note": {
+        "pt": "Para props externos não exclusivos, options.props[trackId] deve conter netId válido de objeto controlado pelo jogador alvo. O servidor rejeita handles locais e objetos sem ownership correspondente.",
+        "en": "For non-exclusive external props, options.props[trackId] must contain a valid object netId owned by the target player. The server rejects local handles and objects without matching ownership."
+      }
     },
     {
       "id": "integration",
