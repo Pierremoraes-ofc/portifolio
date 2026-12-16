@@ -94,7 +94,7 @@ export default function ProjectDocumentation({ projectKey, locale, onBack }) {
 
           <div className="documentation-facts">
             {doc.facts.map(([label, value]) => (
-              <article key={label}><span>{label}</span><strong>{value}</strong></article>
+              <article key={label}><span>{pt ? label : (en || label)}</span><strong>{value}</strong></article>
             ))}
           </div>
         </header>
@@ -116,11 +116,18 @@ export default function ProjectDocumentation({ projectKey, locale, onBack }) {
                 </div>
               )}
 
+              {section.videoId && (
+                <div style={{ margin: '1rem 0' }}>
+                  <iframe title={pt ? 'Demonstração do PR Animate Config' : 'PR Animate Config demonstration'} src={'https://www.youtube-nocookie.com/embed/' + section.videoId} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{ width: '100%', aspectRatio: '16 / 9', border: 0, borderRadius: 8 }} />
+                  <a href={'https://youtu.be/' + section.videoId} target="_blank" rel="noreferrer">{pt ? 'Assistir no YouTube' : 'Watch on YouTube'}</a>
+                </div>
+              )}
+
               {section.gallery && (
                 <div className="documentation-gallery">
-                  {section.gallery.map(([label, src]) => (
+                  {section.gallery.map(([label, src, en]) => (
                     <a href={src} target="_blank" rel="noreferrer" key={src}>
-                      <img src={src} alt={label} loading="lazy" />
+                      <img src={src} alt={pt ? label : (en || label)} loading="lazy" onError={(event) => { event.currentTarget.parentElement.hidden = true; }} />
                       <span>{label}</span>
                     </a>
                   ))}
