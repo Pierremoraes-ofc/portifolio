@@ -104,22 +104,22 @@ export const ANIMATE_CONFIG_DOC = {
         ],
         [
           "Timeline de animações e props",
-          "./animate-config/capture-06.webp",
+          "./animate-config/capture-06.png",
           "Animation and prop timeline"
         ],
         [
           "Rotação de props com gizmo 3D",
-          "./animate-config/capture-07.webp",
+          "./animate-config/capture-07.png",
           "3D gizmo prop rotation"
         ],
         [
           "Seleção visual de ossos e múltiplos props",
-          "./animate-config/capture-08.webp",
+          "./animate-config/capture-08.png",
           "Visual bone selection and multiple props"
         ],
         [
           "Edição de blocos e intervalos na timeline",
-          "./animate-config/capture-09.webp",
+          "./animate-config/capture-09.png",
           "Timeline block and interval editing"
         ]
       ]
