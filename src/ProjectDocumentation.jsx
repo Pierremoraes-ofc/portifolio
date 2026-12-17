@@ -93,7 +93,7 @@ export default function ProjectDocumentation({ projectKey, locale, onBack }) {
           </div>
 
           <div className="documentation-facts">
-            {doc.facts.map(([label, value]) => (
+            {doc.facts.map(([label, value, en]) => (
               <article key={label}><span>{pt ? label : (en || label)}</span><strong>{value}</strong></article>
             ))}
           </div>
@@ -128,7 +128,7 @@ export default function ProjectDocumentation({ projectKey, locale, onBack }) {
                   {section.gallery.map(([label, src, en]) => (
                     <a href={src} target="_blank" rel="noreferrer" key={src}>
                       <img src={src} alt={pt ? label : (en || label)} loading="lazy" onError={(event) => { event.currentTarget.parentElement.hidden = true; }} />
-                      <span>{label}</span>
+                      <span>{pt ? label : (en || label)}</span>
                     </a>
                   ))}
                 </div>
