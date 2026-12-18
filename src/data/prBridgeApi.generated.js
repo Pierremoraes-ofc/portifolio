@@ -141,7 +141,7 @@ export const PR_BRIDGE_API = [
     "module": "locale",
     "context": "shared",
     "signature": "lang:has(key)",
-    "detail": "has(key) Retorna um booleano que indica se a chave de tradução está mapeada na localidade ativa.",
+    "detail": "Retorna boolean: verifica somente a presença da chave na tabela local de frases, sem consultar fallback.",
     "directory": "pr_bridge/bridge/locale.lua",
     "tags": "locale, lang, has, shared",
     "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal result = lang:has('example_key')\nprint('Resultado:', result)"
@@ -167,8 +167,17 @@ export const PR_BRIDGE_API = [
   {
     "module": "locale",
     "context": "shared",
+    "signature": "lang.getAll()",
+    "detail": "Retorna uma nova tabela com cópia superficial das frases locais; não inclui automaticamente as frases do fallback.",
+    "directory": "pr_bridge/bridge/locale.lua",
+    "tags": "locale, phrases, shared",
+    "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlocal phrases = lang.getAll()\nprint(phrases.hello)"
+  },
+  {
+    "module": "locale",
+    "context": "shared",
     "signature": "lang:t(key, substitutions)",
-    "detail": "Retorna a frase com interpolação de tokens %{nome}; se ausente, retorna a chave quando não há fallback. Também aceita argumentos de string.format.",
+    "detail": "Retorna a tradução; aceita tabela de tokens %{nome} ou argumentos posicionais de string.format. Se a formatação falhar, retorna a frase original; se a chave faltar, consulta fallback quando disponível ou retorna a chave.",
     "directory": "pr_bridge/bridge/locale.lua",
     "tags": "locale, lang, shared",
     "example": "local lang = pr_lib.locale(GetCurrentResourceName())\nlang:extend({ hello = 'Olá, %{name}!' })\nprint(lang:t('hello', { name = 'Pierre' }))"
@@ -177,7 +186,7 @@ export const PR_BRIDGE_API = [
     "module": "locale",
     "context": "shared",
     "signature": "pr_lib.locale(invokingResource)",
-    "detail": "Inicia a ponte de internacionalização do recurso que invocou a biblioteca.",
+    "detail": "Inicializa a localização do recurso informado (ou recurso invocador/atual), buscando arquivos Lua ou JSON. Retorna objeto público de tradução; lança erro se nenhum arquivo válido for encontrado.",
     "directory": "pr_bridge/bridge/locale.lua",
     "tags": "locale, shared",
     "example": "local result = pr_lib.locale('my_resource')\nprint('Retorno da operação:', result)"
@@ -438,34 +447,34 @@ export const PR_BRIDGE_API = [
     "module": "debug",
     "context": "shared",
     "signature": "pr_lib.debug(...)",
-    "detail": "Imprime dados formatados para console caso o nível de debug do recurso esteja ativado.",
+    "detail": "Emite mensagem no console com nível DEBUG somente quando Config.Debug == true. Não retorna valor.",
     "directory": "pr_bridge/bridge/debug.lua",
     "tags": "debug, shared",
-    "example": "local result = pr_lib.debug()\nprint('Retorno da operação:', result)"
+    "example": "pr_lib.debug('Mensagem de diagnóstico')"
   },
   {
     "module": "debug",
     "context": "shared",
     "signature": "pr_lib.debug.error(...)",
-    "detail": "Imprime logs de erro formatados em vermelho no console.",
+    "detail": "Emite mensagem no console com nível ERROR somente quando Config.Debug == true. Não retorna valor.",
     "directory": "pr_bridge/bridge/debug.lua",
     "tags": "debug, error, shared",
-    "example": "local result = pr_lib.debug.error()\nprint('Retorno da operação:', result)"
+    "example": "pr_lib.debug.error('Mensagem de diagnóstico')"
   },
   {
     "module": "debug",
     "context": "shared",
     "signature": "pr_lib.debug.info(...)",
-    "detail": "Exibe mensagens formatadas no console usando as cores apropriadas do padrão ANSI (cinza, azul, verde).",
+    "detail": "Emite mensagem no console com nível INFO somente quando Config.Debug == true. Não retorna valor.",
     "directory": "pr_bridge/bridge/debug.lua",
     "tags": "debug, info, shared",
-    "example": "local result = pr_lib.debug.info()\nprint('Retorno da operação:', result)"
+    "example": "pr_lib.debug.info('Mensagem de diagnóstico')"
   },
   {
     "module": "debug",
     "context": "shared",
     "signature": "pr_lib.debug.isEnabled()",
-    "detail": "Retorna true se o console do recurso chamador estiver operando em modo verbose (depuração ativa).",
+    "detail": "Retorna true quando Config.Debug == true; sem Config, pode retornar nil.",
     "directory": "pr_bridge/bridge/debug.lua",
     "tags": "debug, is, enabled, shared",
     "example": "local result = pr_lib.debug.isEnabled()\nprint('Resultado:', result)"
@@ -474,16 +483,16 @@ export const PR_BRIDGE_API = [
     "module": "debug",
     "context": "shared",
     "signature": "pr_lib.debug.log(...)",
-    "detail": "Exibe mensagens formatadas no console usando as cores apropriadas do padrão ANSI (cinza, azul, verde).",
+    "detail": "Emite mensagem no console com nível DEBUG somente quando Config.Debug == true. Não retorna valor.",
     "directory": "pr_bridge/bridge/debug.lua",
     "tags": "debug, log, shared",
-    "example": "local result = pr_lib.debug.log()\nprint('Retorno da operação:', result)"
+    "example": "pr_lib.debug.log('Mensagem de diagnóstico')"
   },
   {
     "module": "debug",
     "context": "shared",
     "signature": "pr_lib.debug.setEnabled(state)",
-    "detail": "Habilita ou desabilita logs de debug em tempo de execução.",
+    "detail": "Define Config.Debug como state == true quando Config existe e retorna o estado efetivo; sem Config, pode retornar nil.",
     "directory": "pr_bridge/bridge/debug.lua",
     "tags": "debug, set, enabled, shared",
     "example": "local result = pr_lib.debug.setEnabled(false)\nprint('Retorno da operação:', result)"
@@ -492,28 +501,28 @@ export const PR_BRIDGE_API = [
     "module": "debug",
     "context": "shared",
     "signature": "pr_lib.debug.success(...)",
-    "detail": "Exibe mensagens formatadas no console usando as cores apropriadas do padrão ANSI (cinza, azul, verde).",
+    "detail": "Emite mensagem no console com nível SUCCESS somente quando Config.Debug == true. Não retorna valor.",
     "directory": "pr_bridge/bridge/debug.lua",
     "tags": "debug, success, shared",
-    "example": "local result = pr_lib.debug.success()\nprint('Retorno da operação:', result)"
+    "example": "pr_lib.debug.success('Mensagem de diagnóstico')"
   },
   {
     "module": "debug",
     "context": "shared",
     "signature": "pr_lib.debug.warn(...)",
-    "detail": "Exibe logs de alerta em amarelo no console do servidor/cliente.",
+    "detail": "Emite mensagem no console com nível WARNING somente quando Config.Debug == true. Não retorna valor.",
     "directory": "pr_bridge/bridge/debug.lua",
     "tags": "debug, warn, shared",
-    "example": "local result = pr_lib.debug.warn()\nprint('Retorno da operação:', result)"
+    "example": "pr_lib.debug.warn('Mensagem de diagnóstico')"
   },
   {
     "module": "debug",
     "context": "shared",
     "signature": "pr_lib.debug.warning(...)",
-    "detail": "Exibe logs de alerta em amarelo no console do servidor/cliente.",
+    "detail": "Emite mensagem no console com nível WARNING somente quando Config.Debug == true. Não retorna valor.",
     "directory": "pr_bridge/bridge/debug.lua",
     "tags": "debug, warning, shared",
-    "example": "local result = pr_lib.debug.warning()\nprint('Retorno da operação:', result)"
+    "example": "pr_lib.debug.warning('Mensagem de diagnóstico')"
   },
   {
     "module": "events",
