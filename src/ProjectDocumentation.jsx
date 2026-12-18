@@ -4,6 +4,25 @@ import { MACRO_CONTROL_DOC } from './macroControlDocs';
 import { ANIMATE_CONFIG_DOC } from './animateConfigDocs';
 import PrBridgeLibrary from './PrBridgeLibrary';
 
+const technicalReferences = import.meta.glob('../docs/pr-bridge/*.md', { query: '?raw', import: 'default' });
+
+function TechnicalReferences({ pt }) {
+  const [selected, setSelected] = useState('');
+  const [content, setContent] = useState('');
+  useEffect(() => {
+    let active = true;
+    setContent('');
+    if (selected) technicalReferences[selected]().then(value => { if (active) setContent(value); }).catch(() => { if (active) setContent(pt ? 'Não foi possível carregar a referência.' : 'Could not load reference.'); });
+    return () => { active = false; };
+  }, [selected, pt]);
+  return <section id="doc-bridge-technical-references" data-doc-section="bridge-technical-references" className="documentation-section">
+    <header><div><h2>{pt ? 'Referências técnicas' : 'Technical references'}</h2></div></header>
+    <p>{pt ? 'Consulte os documentos originais em Markdown. O idioma de cada arquivo é preservado.' : 'Browse the original Markdown documents. Each file retains its original language.'}</p>
+    <label>{pt ? 'Documento' : 'Document'} <select value={selected} onChange={event => setSelected(event.target.value)}><option value="">{pt ? 'Selecione' : 'Select'}</option>{Object.keys(technicalReferences).sort().map(path => <option key={path} value={path}>{path.split('/').pop().replace('.md', '')}</option>)}</select></label>
+    {selected && <pre className="documentation-code" style={{whiteSpace:'pre-wrap', overflowWrap:'anywhere'}}><code>{content || (pt ? 'Carregando…' : 'Loading…')}</code></pre>}
+  </section>;
+}
+
 function Arrow({ left = false }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={left ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} /></svg>;
 }
@@ -21,6 +40,7 @@ export default function ProjectDocumentation({ projectKey, locale, onBack }) {
   const extraSections = projectKey === 'pr_bridge' ? [
     { id: 'bridge-interfaces', title: { pt: 'Interfaces & perfis', en: 'Interfaces & profiles' } },
     { id: 'bridge-api', title: { pt: 'Catálogo de funções', en: 'Function catalog' } },
+    { id: 'bridge-technical-references', title: { pt: 'Referências técnicas', en: 'Technical references' } },
   ] : [];
   const allSections = [...(doc?.sections || []), ...extraSections];
   const [active, setActive] = useState(allSections[0]?.id || 'overview');
@@ -180,7 +200,7 @@ export default function ProjectDocumentation({ projectKey, locale, onBack }) {
             </section>
           ))}
 
-          {projectKey === 'pr_bridge' && <PrBridgeLibrary locale={locale} />}
+          {projectKey === 'pr_bridge' && <><PrBridgeLibrary locale={locale} /><TechnicalReferences pt={pt} /></>}
 
           <section className="documentation-source">
             <span>SOURCE REVIEW</span>
