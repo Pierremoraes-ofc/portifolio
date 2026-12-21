@@ -45,3 +45,11 @@ PRDebug.setEnabled(previous == true)
 PT-BR: exemplo derivado da fonte, não executado. A verificação de versão é automática; não expõe uma função pública própria. Não altera exemplos existentes, código funcional ou configuração de animação.
 
 EN-US: source-derived example, not executed. Version checking is automatic; it exposes no public function of its own. Does not modify existing examples, functional code or animation configuration.
+
+## Manifest integration / Integração com manifesto
+
+Source / Fonte: `fxmanifest.lua`, blob `16451bce0e7e07e370cc9c168fc015ce52aa99b4`, version 1.4.16.
+
+PT-BR: `bridge/debug.lua` é shared, carregado após core, locale e config e antes de init, player_lifecycle e notifications/cl_events. `bridge/version.lua` é o primeiro script da lista server_scripts, antes de bubble_server, runtime_server, interface/server/config e compat/loader. D01–D13 pertencem ao contexto shared; V01 é exclusivamente servidor. D01–D03 são privadas, D04–D13 são contratos Lua acessíveis no ambiente carregado (D10 alias, D12 metamétodo), V01 é lifecycle interno. Nenhum é export Cfx declarado nesses arquivos; não somar automaticamente ao catálogo público. A disponibilidade em outro resource depende de seu mecanismo de importação, não apenas do manifesto.
+
+EN-US: `bridge/debug.lua` is shared, loaded after core, locale and config and before init, player_lifecycle and notifications/cl_events. `bridge/version.lua` is first in server_scripts, before bubble_server, runtime_server, interface/server/config and compat/loader. D01–D13 belong to the shared context; V01 is server-only. D01–D03 are private, D04–D13 are Lua contracts accessible in the loaded environment (D10 alias, D12 metamethod), V01 is internal lifecycle. None is a Cfx export declared in these files; do not automatically count them toward the public catalog. Availability in another resource depends on its import mechanism, not merely the manifest.
