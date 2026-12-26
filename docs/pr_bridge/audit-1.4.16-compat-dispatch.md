@@ -38,3 +38,16 @@ Manifest `provide` identities are static: `ox_lib`, `ox_target`, `es_extended`, 
 - Manifest identities: five reviewed / cinco revisadas.
 - Runtime, individual host contracts, catalog reconciliation and website integration: pending / pendentes.
 - No functional changes or runtime tests / sem alterações funcionais ou testes em runtime.
+
+## Configuration cross-check / Conferência da configuração
+
+Source / Fonte: `bridge/config.lua` blob `839ae910b6a3598feff7e225b3dd960546f81ab7`.
+
+PT-BR: CD04 independe de CD03: desabilitar compatQBCore não impede o carregamento QBX quando o backend ativo é Forge. Os padrões são compatFramework = 'forge', compatOx_lib = true e compatQBCore = true. A convar `forge:kernel` igual à string `true` força Config.Framework para `forge` quando GetConvar existe. Isso não altera diretamente as condições CD01–CD04. O exemplo abaixo desativa os quatro pontos de carregamento, mas não os provides estáticos; é ilustrativo, não testado em runtime.
+
+EN-US: CD04 is independent of CD03: disabling compatQBCore does not prevent QBX loading when Forge is active. Defaults are compatFramework = 'forge', compatOx_lib = true and compatQBCore = true. The `forge:kernel` convar equal to the string `true` forces Config.Framework to `forge` when GetConvar exists. This does not directly change the CD01–CD04 conditions. The example below disables all four loading sites but not static provides; illustrative, not runtime-tested.
+
+```lua
+Config.compatFramework = 'off'
+Config.compatOx_lib = false
+```
